@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rebom AI Store Config",
+  "description": "리봄AI마케팅연구소 소상공인 맞춤형 AI 매장 설정 파일 표준 (v1.0)",
+  "type": "object",
+  "required": ["id", "name", "industry", "region", "phone", "address", "status"],
+  "properties": {
+    "id": { "type": "string", "description": "영문 소문자·하이픈 식별자 (저장소명/URL 슬러그)" },
+    "name": { "type": "string", "description": "매장 정식 명칭" },
+    "industry": { "enum": ["cafe", "restaurant", "academy", "beauty"], "description": "업종 템플릿 코드" },
+    "region": { "type": "string", "description": "시/구 지역 (지역번호 검증 기준)" },
+    "phone": { "type": "string", "description": "대표 전화번호" },
+    "phoneNote": { "type": "string", "description": "직통번호 미공개 등 안내 문구" },
+    "operator": { "type": "string", "description": "운영사/사업자명" },
+    "address": { "type": "string", "description": "도로명 주소" },
+    "hours": { "type": "string", "description": "영업시간 및 휴무 안내" },
+    "package": { "enum": ["starter", "standard", "premium"] },
+    "status": { "enum": ["demo", "consulting", "delivered", "transferred"] },
+    "brandColor": { "type": "string" },
+    "liveUrl": { "type": "string" },
+    "repoUrl": { "type": "string" },
+    "dataMode": { "enum": ["sample", "verified"], "description": "예시 데이터 여부" },
+    "updatedAt": { "type": "string" },
+    "features": { "type": "array", "items": { "type": "string" } },
+    "checklist": { "type": "object" },
+    "notes": { "type": "string" }
+  }
+}

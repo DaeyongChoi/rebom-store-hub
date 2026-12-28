@@ -1,0 +1,25 @@
+{
+  "id": "cafe-maju",
+  "name": "카페마주 (CAFE MAJU)",
+  "industry": "cafe",
+  "region": "광명",
+  "phone": "02-2680-6775",
+  "phoneNote": "광명시사회연대경제혁신센터(마주센터) 대표번호 · 1층 카페 직통번호 미공개",
+  "operator": "올솔루션사회적협동조합",
+  "address": "경기도 광명시 오리로 645 (하안동 305-5)",
+  "hours": "월~금 09:00~21:00 · 토 09:00~18:00 (일·법정공휴일 휴관)",
+  "package": "standard",
+  "status": "demo",
+  "brandColor": "#2C4C3B",
+  "liveUrl": "https://daeyongchoi.github.io/cafe-maju-demo/",
+  "repoUrl": "https://github.com/DaeyongChoi/cafe-maju-demo",
+  "dataMode": "sample",
+  "updatedAt": "2026-12-28",
+  "features": [
+    "실시간 영업/휴관 표시 · QR 명함",
+    "24시간 AI 점장 상담 챗봇 (데모)",
+    "60조합 SNS 홍보문 생성기",
+    "5~100명 단체주문 계산기 · 데모 접수"
+  ],
+  "notes": "데모 1호. 2026-12-28 전화번호 정정(02-2680-6775, 커밋 86c263e). 정식 납품 시 실제 메뉴판·단가·Gemini 챗봇·구글 시트 연동 필요."
+}

@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리봄 AI 스토어 허브</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --text: #111214;
+    --quiet: #667085;
+    --faint: #98A2B3;
+    --key: #111827;
+    --on-key: #FFFFFF;
+    --accent: #0F766E;
+    --accent-soft: rgba(15, 118, 110, 0.12);
+    --blue: #1D4ED8;
+    --blue-soft: rgba(29, 78, 216, 0.11);
+    --amber: #B45309;
+    --amber-soft: rgba(180, 83, 9, 0.12);
+    --red: #B42318;
+    --red-soft: rgba(180, 35, 24, 0.11);
+    --green: #067647;
+    --green-soft: rgba(6, 118, 71, 0.12);
+    --radius-card: 20px;
+    --radius-part: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B0B6C2;
+      --faint: #7A8290;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --amber: #F5B84B;
+      --amber-soft: rgba(245, 184, 75, 0.16);
+      --red: #FF7B6B;
+      --red-soft: rgba(255, 123, 107, 0.16);
+      --green: #58D69B;
+      --green-soft: rgba(88, 214, 155, 0.16);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Noto Sans KR", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100vh;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+  @media (min-width: 720px) {
+    .wrap { padding: 24px 24px 0; }
+  }
+  .ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Header */
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .head-title h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .head-title p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .web-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 120ms ease-out;
+  }
+  .web-link-btn:active { transform: scale(0.97); }
+
+  /* Summary strip */
+  .stats-card {
+    background: linear-gradient(135deg, #102A2E 0%, #163C44 55%, #1E293B 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .stats-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .stats-sub {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.72);
+    margin: 0 0 2px;
+  }
+  .stats-main {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .stats-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #FFFFFF;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-cell {
+    background: rgba(255,255,255,0.10);
+    border-radius: var(--radius-part);
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.72);
+  }
+  .stat-val {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1 0 auto;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .card-h {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .grid-2 .card { margin-bottom: 0; }
+
+  /* Chips */
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .badge.demo { background: var(--blue-soft); color: var(--blue); }
+  .badge.consulting { background: var(--amber-soft); color: var(--amber); }
+  .badge.delivered { background: var(--accent-soft); color: var(--accent); }
+  .badge.transferred { background: var(--green-soft); color: var(--green); }
+  .badge.warn { background: var(--red-soft); color: var(--red); }
+
+  /* Store card */
+  .store-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .store-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .store-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13.5px;
+    color: var(--text);
+    margin: 10px 0 12px;
+  }
+  .store-meta-row {
+    display: flex;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .store-meta-k {
+    min-width: 58px;
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    appearance: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn.danger {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  /* Forms */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 5px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .field textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .alert-box {
+    border-radius: var(--radius-part);
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .alert-box.warn {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .alert-box.ok {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  pre.code-box {
+    margin: 0;
+    padding: 14px;
+    border-radius: var(--radius-part);
+    background: #111827;
+    color: #E5E7EB;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Checklist */
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 2px;
+    min-height: 46px;
+    cursor: pointer;
+  }
+  .chk-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    flex-shrink: 0;
+    margin: 1px 0 0;
+    position: relative;
+    cursor: pointer;
+  }
+  .chk-row input[type="checkbox"]:checked {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .chk-row input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2.5px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--on-key);
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg);
+  }
+  .chk-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .chk-desc { font-size: 12.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .chk-row.is-done .chk-title {
+    color: var(--quiet);
+    text-decoration: line-through;
+  }
+
+  /* Template gallery */
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .tpl-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: #111827;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 100;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .foot-note {
+    margin: 18px 4px 0;
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .confirm-inline {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-part);
+    background: var(--red-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--red);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="head-title">
+      <h1>리봄 AI 스토어 허브</h1>
+      <p>업종별 소상공인 맞춤형 AI 매장 · 설정 분리형 통합 관리 (1단계)</p>
+    </div>
+    <a class="web-link-btn" href="https://daeyongchoi.github.io/rebom-store-hub/">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      GitHub Pages 웹앱
+    </a>
+  </header>
+
+  <section class="stats-card" aria-label="매장 현황 요약">
+    <div class="stats-top">
+      <div>
+        <p class="stats-sub">내 상황에 맞게, 내가 주인이 되어 쓰는 AI</p>
+        <p class="stats-main">템플릿 + store.config.json 통합 관리</p>
+      </div>
+      <span class="stats-pill">0원 호스팅 유지</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-cell"><div class="stat-label">등록 매장</div><div class="stat-val" id="st-total">1</div></div>
+      <div class="stat-cell"><div class="stat-label">데모 · 협의</div><div class="stat-val" id="st-demo">1</div></div>
+      <div class="stat-cell"><div class="stat-label">납품 · 이전</div><div class="stat-val" id="st-done">0</div></div>
+      <div class="stat-cell"><div class="stat-label">업종 템플릿</div><div class="stat-val">4</div></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="허브 메뉴">
+    <button class="tab-btn" role="tab" id="t-stores" aria-selected="true" data-tab="stores">매장 현황</button>
+    <button class="tab-btn" role="tab" id="t-builder" aria-selected="false" data-tab="builder">새 매장 생성기</button>
+    <button class="tab-btn" role="tab" id="t-gallery" aria-selected="false" data-tab="gallery">데모 갤러리</button>
+    <button class="tab-btn" role="tab" id="t-check" aria-selected="false" data-tab="check">납품 체크리스트</button>
+  </nav>
+
+  <!-- TAB 1: STORES -->
+  <main class="panel active" id="p-stores">
+    <div class="chip-row" role="group" aria-label="상태 필터">
+      <button class="chip" data-sfilter="all" aria-pressed="true">전체</button>
+      <button class="chip" data-sfilter="demo" aria-pressed="false">데모</button>
+      <button class="chip" data-sfilter="consulting" aria-pressed="false">협의중</button>
+      <button class="chip" data-sfilter="delivered" aria-pressed="false">납품완료</button>
+      <button class="chip" data-sfilter="transferred" aria-pressed="false">이전완료</button>
+    </div>
+    <div id="store-list" class="grid-2"></div>
+
+    <section class="card" style="margin-top:12px;">
+      <h2 class="card-h">이랑에게 바로 부탁하기</h2>
+      <p class="card-p">피클 미니앱에서는 누르면 채팅창에 요청 문구가 바로 채워져요.</p>
+      <div class="btn-row">
+        <a class="btn" href="prompt:리봄 AI 스토어 허브에서 요청: 새 매장 config.json으로 업종 템플릿 기반 웹앱 배포를 준비해 주세요.">새 매장 웹앱 제작 요청</a>
+        <a class="btn" href="prompt:리봄 AI 스토어 허브에서 요청: 다음 데모 2호 업종(학원·공방/음식점/뷰티) 템플릿을 기획하고 제작해 주세요.">데모 2호 업종 만들기</a>
+        <a class="btn" href="prompt:리봄 AI 스토어 허브에서 요청: 카페마주 데모 1호를 정식 납품용으로 전환하기 위한 실제 확인 항목을 정리해 주세요.">카페마주 납품 준비</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB 2: BUILDER -->
+  <section class="panel" id="p-builder">
+    <div class="grid-2">
+      <section class="card">
+        <h2 class="card-h">새 매장 정보 입력</h2>
+        <p class="card-p">지역과 전화번호를 넣으면 지역번호 불일치를 미리 잡아 드려요.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-industry">업종 템플릿</label>
+            <select id="f-industry">
+              <option value="cafe">카페 · 베이커리</option>
+              <option value="restaurant">음식점 · 맛집</option>
+              <option value="academy">학원 · 공방 · 교습소</option>
+              <option value="beauty">1인 뷰티 · 네일 · 상담</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-id">영문 슬러그 (ID)</label>
+            <input id="f-id" type="text" placeholder="예: hana-bakery" value="sample-store">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-name">가게 정식 명칭</label>
+          <input id="f-name" type="text" placeholder="예: 하나 베이커리" value="">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-region">지역 (시/구)</label>
+            <select id="f-region">
+              <option value="광명">광명 (02)</option>
+              <option value="서울">서울 (02)</option>
+              <option value="과천">과천 (02)</option>
+              <option value="경기">기타 경기 (031)</option>
+              <option value="인천">인천 (032)</option>
+              <option value="부산">부산 (051)</option>
+              <option value="기타">기타 지역 (직접 확인)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-phone">대표 전화번호</label>
+            <input id="f-phone" type="tel" placeholder="예: 02-1234-5678">
+          </div>
+        </div>
+
+        <div id="phone-check-box" class="alert-box ok" hidden></div>
+
+        <div class="field">
+          <label for="f-address">도로명 주소</label>
+          <input id="f-address" type="text" placeholder="예: 경기도 광명시 오리로 000">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-hours">영업시간 · 휴무</label>
+            <input id="f-hours" type="text" placeholder="예: 월~토 10:00~20:00">
+          </div>
+          <div class="field">
+            <label for="f-package">패키지 [안]</label>
+            <select id="f-package">
+              <option value="starter">스타터 (30~50만)</option>
+              <option value="standard" selected>스탠더드 (100~150만)</option>
+              <option value="premium">프리미엄 (250~350만)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-operator">운영사 · 대표자</label>
+            <input id="f-operator" type="text" placeholder="예: 홍길동">
+          </div>
+          <div class="field">
+            <label for="f-color">대표 컬러</label>
+            <input id="f-color" type="color" value="#2C4C3B" style="padding:4px 8px;">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-url">라이브 URL (배포 후 입력)</label>
+          <input id="f-url" type="url" placeholder="https://daeyongchoi.github.io/...">
+        </div>
+
+        <div class="field">
+          <label for="f-notes">메모 · 확인 필요 사항</label>
+          <textarea id="f-notes" placeholder="실제 메뉴판·단가 확보 필요 여부, 직통번호 공개 여부 등"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-save-store">매장 현황에 추가</button>
+          <button type="button" class="btn" id="btn-reset-form">초기화</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-h">store.config.json 미리보기</h2>
+        <p class="card-p">이 파일 하나만 교체하면 업종 템플릿에 새 가게 정보가 그대로 반영돼요.</p>
+        <pre class="code-box" id="json-preview"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-copy-json">JSON 복사</button>
+          <a class="btn" id="btn-dl-json" download="store.config.json" href="#">파일 다운로드</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 3: GALLERY -->
+  <section class="panel" id="p-gallery">
+    <div class="tpl-grid">
+      <article class="card">
+        <div class="store-head">
+          <h2 class="card-h">☕ 카페 · 베이커리</h2>
+          <span class="badge transferred">템플릿 1호 라이브</span>
+        </div>
+        <p class="card-p">레퍼런스: 카페마주 (광명시사회연대경제혁신센터 1층). 실시간 영업/휴관 표시 · 24시간 AI 점장 챗봇 · 60조합 홍보문 · 단체주문 계산기.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://daeyongchoi.github.io/cafe-maju-demo/">카페마주 데모 열기</a>
+          <a class="btn" href="https://github.com/DaeyongChoi/cafe-maju-demo">GitHub 저장소</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="store-head">
+          <h2 class="card-h">📚 동네 학원 · 공방 · 교습소</h2>
+          <span class="badge consulting">다음 제작 후보</span>
+        </div>
+        <p class="card-p">시간표 · 체험수업 신청 · 학부모 AI 상담 챗봇 · 수강료/할인 계산기 · SNS 모집문 생성기.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-quick-tpl="academy">생성기에서 선택</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="store-head">
+          <h2 class="card-h">🍜 음식점 · 맛집</h2>
+          <span class="badge demo">템플릿 설계 완료</span>
+        </div>
+        <p class="card-p">대표 메뉴판 · 예약/단체주문 접수 · 대기 안내 · 네이버/구글 리뷰 유도 QR · 계절 메뉴 홍보문.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-quick-tpl="restaurant">생성기에서 선택</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="store-head">
+          <h2 class="card-h">✨ 1인 뷰티 · 네일 · 상담샵</h2>
+          <span class="badge demo">템플릿 설계 완료</span>
+        </div>
+        <p class="card-p">시술·상담 메뉴 &amp; 가격표 · 예약 가능 시간 문의 · 시술 후 주의사항 AI 안내 · 단골 쿠폰 QR.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-quick-tpl="beauty">생성기에서 선택</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 4: CHECKLIST -->
+  <section class="panel" id="p-check">
+    <section class="card">
+      <div class="store-head">
+        <div>
+          <h2 class="card-h">납품 4단계 표준 체크리스트</h2>
+          <p class="card-p" style="margin-bottom:0;">매장별로 체크 상태가 브라우저/미니앱에 자동 저장돼요.</p>
+        </div>
+        <select id="chk-store-select" aria-label="체크할 매장 선택" style="min-height:40px;padding:0 10px;border-radius:10px;border:0;background:var(--fill);color:var(--text);font:inherit;font-size:13px;font-weight:600;"></select>
+      </div>
+      <div id="chk-progress" style="margin:10px 0 6px;font-size:13px;font-weight:600;color:var(--accent);"></div>
+      <div id="chk-list"></div>
+    </section>
+  </section>
+
+  <p class="foot-note">리봄AI마케팅연구소 · 소상공인 맞춤형 AI 납품 허브 (1단계) · 저장소 DaeyongChoi/rebom-store-hub</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DEFAULT_STORES = [
+  {
+    id: "cafe-maju",
+    name: "카페마주 (CAFE MAJU)",
+    industry: "cafe",
+    region: "광명",
+    phone: "02-2680-6775",
+    phoneNote: "마주센터 대표번호 · 1층 카페 직통번호 미공개",
+    operator: "올솔루션사회적협동조합",
+    address: "경기도 광명시 오리로 645 (하안동 305-5)",
+    hours: "월~금 09:00~21:00 · 토 09:00~18:00 (일·법정공휴일 휴관)",
+    package: "standard",
+    status: "demo",
+    brandColor: "#2C4C3B",
+    liveUrl: "https://daeyongchoi.github.io/cafe-maju-demo/",
+    repoUrl: "https://github.com/DaeyongChoi/cafe-maju-demo",
+    dataMode: "sample",
+    updatedAt: "2026-12-28",
+    notes: "데모 1호. 2026-12-28 전화번호 정정(02-2680-6775, 커밋 86c263e). 정식 납품 시 실제 메뉴·단가·Gemini 챗봇·구글 시트 연동 필요."
+  }
+];
+
+const INDUSTRY_LABELS = {
+  cafe: "카페 · 베이커리",
+  restaurant: "음식점 · 맛집",
+  academy: "학원 · 공방 · 교습소",
+  beauty: "1인 뷰티 · 네일 · 상담"
+};
+const STATUS_LABELS = {
+  demo: "데모",
+  consulting: "협의중",
+  delivered: "납품완료",
+  transferred: "이전완료"
+};
+const PKG_LABELS = {
+  starter: "스타터 (30~50만)",
+  standard: "스탠더드 (100~150만)",
+  premium: "프리미엄 (250~350만)"
+};
+
+const DELIVERY_STEPS = [
+  { id: "s1", stage: "1단계 진단", title: "무료 30분 진단 · 요구사항 확인", desc: "업종, 핵심 메뉴/서비스, 고객 자주 묻는 질문, SNS 채널 파악" },
+  { id: "s2", stage: "1단계 진단", title: "공식 연락처 · 지역번호 교차 검증", desc: "광명·서울(02) 등 지역번호 일치, 납품사 번호 혼입 여부 확인" },
+  { id: "s3", stage: "2단계 제작", title: "store.config.json 작성 · 템플릿 반영", desc: "예시 데이터와 실제 검증 데이터 명확히 구분 표기" },
+  { id: "s4", stage: "2단계 제작", title: "모바일·PC 화면 · QR 2종 검수", desc: "링크 깨짐 0건, 전화 tel: 링크, 오타·콘솔 오류 확인" },
+  { id: "s5", stage: "2단계 제작", title: "AI 챗봇 · 구글 시트 접수 연동 (선택)", desc: "스탠더드 이상: 실제 Gemini 키 / 구글 시트 자동 기록 연결" },
+  { id: "s6", stage: "3단계 이전", title: "사장님 본인 계정(GitHub) 이전", desc: "월 구독료 없이 소유하도록 저장소 Transfer 또는 배포 안내" },
+  { id: "s7", stage: "3단계 이전", title: "1시간 사용 교육 · 수정법 전달", desc: "영업시간·메뉴·휴무일 변경 및 SNS 홍보문 활용법 시연" },
+  { id: "s8", stage: "4단계 케어", title: "납품 후 2주 점검 · 유지보수 안내", desc: "실사용 불편사항 보완, 선택형 유지보수(월 15~30만) 안내" }
+];
+
+const REGION_PREFIX = {
+  "광명": "02",
+  "서울": "02",
+  "과천": "02",
+  "경기": "031",
+  "인천": "032",
+  "부산": "051"
+};
+
+const STORE_KEY_PREFIX = "rebom_store_";
+const CHK_KEY_PREFIX = "rebom_chk_";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function loadStores() {
+  const map = {};
+  DEFAULT_STORES.forEach(s => { map[s.id] = { ...s }; });
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(STORE_KEY_PREFIX)) continue;
+      const val = JSON.parse(localStorage.getItem(k) || "null");
+      if (val && val.id) {
+        if (val._deleted) delete map[val.id];
+        else map[val.id] = val;
+      }
+    }
+  } catch (e) {}
+  return Object.values(map);
+}
+
+function saveStore(store) {
+  try { localStorage.setItem(STORE_KEY_PREFIX + store.id, JSON.stringify(store)); } catch (e) {}
+}
+
+function removeStore(id) {
+  try {
+    const isDefault = DEFAULT_STORES.some(s => s.id === id);
+    if (isDefault) localStorage.setItem(STORE_KEY_PREFIX + id, JSON.stringify({ id, _deleted: true }));
+    else localStorage.removeItem(STORE_KEY_PREFIX + id);
+  } catch (e) {}
+}
+
+function isChkDone(storeId, stepId) {
+  try { return localStorage.getItem(CHK_KEY_PREFIX + storeId + "_" + stepId) === "1"; } catch (e) { return false; }
+}
+function setChkDone(storeId, stepId, done) {
+  try {
+    const k = CHK_KEY_PREFIX + storeId + "_" + stepId;
+    if (done) localStorage.setItem(k, "1");
+    else localStorage.removeItem(k);
+  } catch (e) {}
+}
+
+// Tabs
+const tabBtns = document.querySelectorAll(".tab-btn");
+const panels = document.querySelectorAll(".panel");
+function switchTab(name) {
+  tabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  panels.forEach(p => p.classList.toggle("active", p.id === "p-" + name));
+  try { sessionStorage.setItem("rebom_hub_tab", name); } catch (e) {}
+}
+tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+try {
+  const t = sessionStorage.getItem("rebom_hub_tab");
+  if (t && document.getElementById("p-" + t)) switchTab(t);
+} catch (e) {}
+
+// Render stats & stores
+let storeFilter = "all";
+function renderStores() {
+  const all = loadStores();
+  document.getElementById("st-total").textContent = all.length;
+  document.getElementById("st-demo").textContent = all.filter(s => s.status === "demo" || s.status === "consulting").length;
+  document.getElementById("st-done").textContent = all.filter(s => s.status === "delivered" || s.status === "transferred").length;
+
+  const list = storeFilter === "all" ? all : all.filter(s => s.status === storeFilter);
+  const el = document.getElementById("store-list");
+  el.innerHTML = "";
+  if (!list.length) {
+    const empty = document.createElement("div");
+    empty.className = "card";
+    empty.innerHTML = `<p class="card-p" style="margin:0;">해당 상태의 매장이 아직 없어요. 「새 매장 생성기」에서 추가해 보세요.</p>`;
+    el.appendChild(empty);
+  } else {
+    list.forEach(s => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const safeUrl = s.liveUrl ? `<a class="btn primary" href="${escapeAttr(s.liveUrl)}">웹앱 열기</a>` : "";
+      const repoBtn = s.repoUrl ? `<a class="btn" href="${escapeAttr(s.repoUrl)}">저장소</a>` : "";
+      card.innerHTML = `
+        <div class="store-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">
+              <span class="swatch" style="background:${escapeAttr(s.brandColor || '#2C4C3B')}"></span>
+              <span style="font-size:12px;font-weight:700;color:var(--quiet);">${escapeHtml(INDUSTRY_LABELS[s.industry] || s.industry)} · ${escapeHtml(s.region || "")}</span>
+            </div>
+            <h2 class="store-name">${escapeHtml(s.name)}</h2>
+          </div>
+          <select class="status-sel" data-id="${escapeAttr(s.id)}" aria-label="상태 변경" style="min-height:34px;padding:0 9px;border-radius:999px;border:0;background:var(--fill);color:var(--text);font:inherit;font-size:12px;font-weight:700;">
+            ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${s.status === k ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="store-meta">
+          <div class="store-meta-row"><span class="store-meta-k">전화</span><span>${escapeHtml(s.phone)}${s.phoneNote ? ` <span style="color:var(--quiet);font-size:12px;">(${escapeHtml(s.phoneNote)})</span>` : ""}</span></div>
+          <div class="store-meta-row"><span class="store-meta-k">주소</span><span>${escapeHtml(s.address || "-")}</span></div>
+          <div class="store-meta-row"><span class="store-meta-k">패키지</span><span>${escapeHtml(PKG_LABELS[s.package] || s.package || "-")}</span></div>
+          <div class="store-meta-row"><span class="store-meta-k">수정일</span><span>${escapeHtml(s.updatedAt || "-")} ${s.dataMode === "sample" ? `<span class="badge warn" style="margin-left:4px;">예시데이터 포함</span>` : ""}</span></div>
+        </div>
+        ${s.notes ? `<p class="card-p" style="margin-bottom:8px;">${escapeHtml(s.notes)}</p>` : ""}
+        <div class="btn-row">
+          ${safeUrl}
+          ${repoBtn}
+          <button type="button" class="btn" data-chk-go="${escapeAttr(s.id)}">체크리스트</button>
+          <button type="button" class="btn danger" data-del-ask="${escapeAttr(s.id)}">삭제</button>
+        </div>
+        <div class="confirm-inline" hidden data-del-confirm="${escapeAttr(s.id)}">
+          <span>이 매장을 목록에서 지울까요?</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn" style="min-height:36px;" data-del-cancel="${escapeAttr(s.id)}">취소</button>
+            <button type="button" class="btn danger" style="min-height:36px;" data-del-yes="${escapeAttr(s.id)}">삭제</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".status-sel").addEventListener("change", (e) => {
+        s.status = e.target.value;
+        s.updatedAt = todayStr();
+        saveStore(s);
+        renderStores();
+        showToast(`${s.name} 상태 → ${STATUS_LABELS[s.status]}`);
+      });
+      card.querySelector("[data-chk-go]").addEventListener("click", () => {
+        renderChecklistSelect(s.id);
+        switchTab("check");
+      });
+      card.querySelector("[data-del-ask]").addEventListener("click", () => {
+        card.querySelector("[data-del-confirm]").hidden = false;
+      });
+      card.querySelector("[data-del-cancel]").addEventListener("click", () => {
+        card.querySelector("[data-del-confirm]").hidden = true;
+      });
+      card.querySelector("[data-del-yes]").addEventListener("click", () => {
+        removeStore(s.id);
+        renderStores();
+        renderChecklistSelect();
+        showToast("매장을 목록에서 삭제했어요.");
+      });
+      el.appendChild(card);
+    });
+  }
+  renderChecklistSelect();
+}
+
+document.querySelectorAll(".chip[data-sfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    storeFilter = btn.dataset.sfilter;
+    document.querySelectorAll(".chip[data-sfilter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderStores();
+  });
+});
+
+// Checklist
+function renderChecklistSelect(selectedId) {
+  const all = loadStores();
+  const sel = document.getElementById("chk-store-select");
+  const prev = selectedId || sel.value;
+  sel.innerHTML = "";
+  all.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = s.id;
+    opt.textContent = s.name;
+    sel.appendChild(opt);
+  });
+  if (prev && all.some(s => s.id === prev)) sel.value = prev;
+  renderChecklist();
+}
+function renderChecklist() {
+  const storeId = document.getElementById("chk-store-select").value;
+  const el = document.getElementById("chk-list");
+  el.innerHTML = "";
+  if (!storeId) {
+    document.getElementById("chk-progress").textContent = "등록된 매장이 없어요.";
+    return;
+  }
+  let doneCnt = 0;
+  DELIVERY_STEPS.forEach(st => {
+    const done = isChkDone(storeId, st.id);
+    if (done) doneCnt++;
+    const row = document.createElement("label");
+    row.className = "chk-row" + (done ? " is-done" : "");
+    row.innerHTML = `
+      <input type="checkbox" ${done ? "checked" : ""}>
+      <div>
+        <div class="chk-title"><span style="color:var(--quiet);font-size:12px;margin-right:6px;">${escapeHtml(st.stage)}</span>${escapeHtml(st.title)}</div>
+        <div class="chk-desc">${escapeHtml(st.desc)}</div>
+      </div>
+    `;
+    row.querySelector("input").addEventListener("change", (e) => {
+      setChkDone(storeId, st.id, e.target.checked);
+      renderChecklist();
+    });
+    el.appendChild(row);
+  });
+  document.getElementById("chk-progress").textContent = `진행률: ${doneCnt} / ${DELIVERY_STEPS.length} 완료`;
+}
+document.getElementById("chk-store-select").addEventListener("change", renderChecklist);
+
+// Builder
+const fIds = ["f-industry", "f-id", "f-name", "f-region", "f-phone", "f-address", "f-hours", "f-package", "f-operator", "f-color", "f-url", "f-notes"];
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function checkPhoneRegion() {
+  const region = document.getElementById("f-region").value;
+  const raw = document.getElementById("f-phone").value.replace(/\s+/g, "");
+  const box = document.getElementById("phone-check-box");
+  if (!raw) { box.hidden = true; return; }
+  if (/^(010|070|050|15|16|18)/.test(raw)) {
+    box.className = "alert-box ok";
+    box.hidden = false;
+    box.textContent = "휴대폰·인터넷전화(070)·대표번호로 인식됐어요. 실제 가게 직통번호인지 한 번만 확인하세요.";
+    return;
+  }
+  const expected = REGION_PREFIX[region];
+  if (expected && !raw.startsWith(expected + "-") && !raw.startsWith(expected)) {
+    box.className = "alert-box warn";
+    box.hidden = false;
+    box.textContent = `⚠ 지역번호 주의: '${region}' 지역은 보통 '${expected}'로 시작해요. 외부 납품사 번호가 섞이지 않았는지 꼭 확인하세요!`;
+    return;
+  }
+  box.className = "alert-box ok";
+  box.hidden = false;
+  box.textContent = `✓ '${region}' 지역번호(${expected || "확인됨"})와 일치해요.`;
+}
+
+function getBuilderObj() {
+  const slug = (document.getElementById("f-id").value || "sample-store").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "sample-store";
+  return {
+    id: slug,
+    name: document.getElementById("f-name").value.trim() || "새 매장 (예시)",
+    industry: document.getElementById("f-industry").value,
+    region: document.getElementById("f-region").value,
+    phone: document.getElementById("f-phone").value.trim() || "미입력",
+    operator: document.getElementById("f-operator").value.trim(),
+    address: document.getElementById("f-address").value.trim(),
+    hours: document.getElementById("f-hours").value.trim(),
+    package: document.getElementById("f-package").value,
+    status: "demo",
+    brandColor: document.getElementById("f-color").value,
+    liveUrl: document.getElementById("f-url").value.trim(),
+    repoUrl: "",
+    dataMode: "sample",
+    updatedAt: todayStr(),
+    notes: document.getElementById("f-notes").value.trim()
+  };
+}
+
+let blobUrl = null;
+function updatePreview() {
+  checkPhoneRegion();
+  const obj = getBuilderObj();
+  const json = JSON.stringify(obj, null, 2);
+  document.getElementById("json-preview").textContent = json;
+  const dl = document.getElementById("btn-dl-json");
+  if (blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+  dl.href = blobUrl;
+  dl.download = `${obj.id}.config.json`;
+}
+fIds.forEach(id => document.getElementById(id).addEventListener("input", updatePreview));
+
+document.getElementById("btn-copy-json").addEventListener("click", () => {
+  const pre = document.getElementById("json-preview");
+  const range = document.createRange();
+  range.selectNodeContents(pre);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    if (document.execCommand("copy")) {
+      showToast("store.config.json 복사 완료!");
+      return;
+    }
+  } catch (e) {}
+  showToast("코드를 전체 선택했어요. 길게 눌러 복사하거나 파일 다운로드를 써 주세요.");
+});
+
+document.getElementById("btn-save-store").addEventListener("click", () => {
+  const name = document.getElementById("f-name").value.trim();
+  if (!name) {
+    showToast("가게 정식 명칭을 먼저 입력해 주세요.");
+    document.getElementById("f-name").focus();
+    return;
+  }
+  const obj = getBuilderObj();
+  saveStore(obj);
+  renderStores();
+  switchTab("stores");
+  showToast(`'${obj.name}' 매장이 현황판에 추가됐어요!`);
+});
+
+document.getElementById("btn-reset-form").addEventListener("click", () => {
+  document.getElementById("f-id").value = "sample-store";
+  document.getElementById("f-name").value = "";
+  document.getElementById("f-phone").value = "";
+  document.getElementById("f-address").value = "";
+  document.getElementById("f-hours").value = "";
+  document.getElementById("f-operator").value = "";
+  document.getElementById("f-url").value = "";
+  document.getElementById("f-notes").value = "";
+  updatePreview();
+  showToast("입력 칸을 초기화했어요.");
+});
+
+document.querySelectorAll("[data-quick-tpl]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("f-industry").value = btn.dataset.quickTpl;
+    updatePreview();
+    switchTab("builder");
+  });
+});
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+renderStores();
+updatePreview();
+</script>
+</body>
+</html>
