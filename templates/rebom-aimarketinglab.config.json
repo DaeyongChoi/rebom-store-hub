@@ -1,0 +1,25 @@
+{
+  "id": "rebom-aimarketinglab",
+  "name": "리봄Ai마케팅연구소",
+  "industry": "academy",
+  "region": "광명",
+  "phone": "010-7556-0189",
+  "phoneNote": "대표 직통 번호 (최대용)",
+  "operator": "최대용",
+  "address": "경기도 광명시 하안로 237",
+  "hours": "월~토 10:00~19:00",
+  "package": "premium",
+  "status": "demo",
+  "brandColor": "#00ffff",
+  "liveUrl": "https://daeyongchoi.github.io/rebom-aimarketinglab-demo/",
+  "repoUrl": "https://github.com/DaeyongChoi/rebom-aimarketinglab-demo",
+  "dataMode": "sample",
+  "updatedAt": "2026-12-29",
+  "features": [
+    "실시간 운영 상태 표시 · 디지털 명함",
+    "24시간 AI 상담 챗봇 (데모)",
+    "64조합 SNS 홍보문 생성기",
+    "강의·개발 예시 견적 계산기 · 무료 30분 진단 접수"
+  ],
+  "notes": "AI리터러시 강의, 웹.앱개발, SNS마케팅 (리봄 AI 스토어 허브에서 생성된 데모 2호 config.json)"
+}
